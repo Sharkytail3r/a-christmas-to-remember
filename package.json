@@ -1,0 +1,13 @@
+{
+  "name": "a-christmas-to-remember",
+  "private": true,
+  "scripts": {
+    "optimize:photos": "node scripts/optimize-photos.cjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true
+  }
+}

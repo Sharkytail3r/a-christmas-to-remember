@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170b10">
+  <meta name="description" content="A little Christmas world, made with gratitude for everyone who has been part of the story.">
+  <title>A Christmas to Remember — A little world of gratitude</title>
+  <link rel="icon" type="image/png" href="assets/favicon/images.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <canvas class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#welcome" aria-label="A Christmas to Remember, home"><span class="wordmark-star">✳</span> A christmas to remember</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#letter">The letter</a>
+      <a href="#people">Our people</a>
+      <a href="#memories">Memories</a>
+      <a href="#wish-room">Wish room</a>
+    </nav>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Turn background music off" aria-pressed="true">
+      <span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">Music on</span>
+    </button>
+  </header>
+  <audio id="background-music" src="assets/audio/Background%20Music.mp3" loop preload="none"></audio>
+
+  <main>
+    <section class="hero scene" id="welcome" aria-labelledby="hero-title">
+      <div class="hero-sky" aria-hidden="true">
+        <span class="moon"></span><span class="hero-star star-a">✦</span><span class="hero-star star-b">·</span>
+        <span class="hero-star star-c">✧</span><span class="hero-star star-d">·</span><span class="hero-star star-e">✦</span>
+        <span class="distant-hill hill-one"></span><span class="distant-hill hill-two"></span>
+        <div class="forest forest-back"></div><div class="forest forest-front"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span></span> a small gathering of gratitude <span></span></p>
+        <h1 id="hero-title">Merry<br><em>Christmas.</em></h1>
+        <p class="hero-subtitle">To everyone who has made this journey<br class="desktop-break"> a little more beautiful.</p>
+        <button class="button button-gold enter-button" id="enter-button" type="button">
+          <span>Enter the Christmas experience</span><span class="button-arrow" aria-hidden="true">↓</span>
+        </button>
+        <p class="hero-note"><span class="tiny-sparkle">✧</span> Take your time. This little world is for you.</p>
+      </div>
+      <div class="hero-tree" aria-hidden="true">
+        <div class="tree-star">✦</div><div class="tree-layer layer-one"></div><div class="tree-layer layer-two"></div>
+        <div class="tree-layer layer-three"></div><div class="tree-trunk"></div>
+        <i class="tree-light light-one"></i><i class="tree-light light-two"></i><i class="tree-light light-three"></i>
+        <i class="tree-light light-four"></i><i class="tree-light light-five"></i><i class="tree-light light-six"></i>
+        <i class="tree-light light-seven"></i>
+      </div>
+      <div class="hero-ground" aria-hidden="true"><span class="ground-glow"></span></div>
+      <a class="scroll-cue" href="#letter"><span></span> begin the story</a>
+      <div class="hero-side-note" aria-hidden="true">WINTER · TOGETHER · ALWAYS</div>
+    </section>
+
+    <section class="letter-section scene section-pad" id="letter" aria-labelledby="letter-title">
+      <div class="section-marker reveal"><span>01</span><i></i><span>THE REASON WE GATHER</span></div>
+      <div class="letter-layout">
+        <div class="letter-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> a note from the heart</p>
+          <h2 id="letter-title">Every good story<br>is made of <em>people.</em></h2>
+          <div class="letter-body">
+            <p>Somewhere between the ordinary days and the ones we’ll talk about for years, you became part of my story. Maybe you’ve been beside me through whole seasons. Maybe we found each other somewhere along the way.</p>
+            <p>Thank you for the laughter that arrived right on time, for the memories we made without planning to, and for the steady kindness that made difficult days feel lighter. Thank you for cheering me on, believing in me, and helping me grow—even when neither of us knew that’s what was happening.</p>
+            <p>Some of the most meaningful people enter quietly and change more than they’ll ever know. If you’ve shared a conversation, a kindness, a little courage, or a good laugh with me, you’ve left something lovely behind.</p>
+            <p class="signature">And I’m so glad our paths crossed.<br><span>With a grateful heart, this is for you.</span></p>
+          </div>
+        </div>
+        <aside class="letter-art reveal" aria-label="A glowing candle beside a Christmas letter">
+          <div class="letter-art-stars" aria-hidden="true">✦　·　✧</div>
+          <div class="postcard">
+            <span class="postcard-stamp">✳</span>
+            <span class="postcard-topline">SENT WITH LOVE</span>
+            <span class="postcard-script">To you,<br>at Christmas</span>
+            <span class="postcard-rule"></span>
+            <span class="postcard-bottom">WHEREVER YOU ARE</span>
+          </div>
+          <div class="candle-wrap"><div class="flame"></div><div class="candle"><span></span></div><div class="candle-holder"></div></div>
+          <p class="art-caption">A little light, for all the light you’ve given.</p>
+        </aside>
+      </div>
+      <div class="letter-footnote reveal"><span class="footnote-rule"></span>Every person leaves a little light behind.<span class="footnote-rule"></span></div>
+    </section>
+
+    <section class="people-section scene section-pad" id="people" aria-labelledby="people-title">
+      <div class="people-orb" aria-hidden="true"></div>
+      <div class="section-marker reveal"><span>02</span><i></i><span>THE ONES WHO MADE IT BRIGHTER</span></div>
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> a constellation of kindness</p>
+        <h2 id="people-title">To everyone who<br>became part of <em>my story.</em></h2>
+        <p class="section-intro">Every kind of connection has its own magic. Tap a star to open a little thank-you.</p>
+      </div>
+      <div class="people-grid">
+        <button class="person-card person-card--evergreen reveal" type="button" aria-expanded="false">
+          <span class="card-number">01 / THE CONSTANTS</span><span class="card-icon">✳</span>
+          <span class="card-title">The friends<br>who stayed</span>
+          <span class="card-hint">a little thank-you <i>↗</i></span>
+          <span class="card-reveal">You made showing up feel easy, and being myself feel safe. What a gift it is to know you’re there.</span>
+        </button>
+        <button class="person-card person-card--rose reveal" type="button" aria-expanded="false">
+          <span class="card-number">02 / HAPPY ACCIDENTS</span><span class="card-icon">✧</span>
+          <span class="card-title">The people I met<br>along the way</span>
+          <span class="card-hint">a little thank-you <i>↗</i></span>
+          <span class="card-reveal">I didn’t know I was looking for you. Somehow, meeting you became one of my favorite parts of the journey.</span>
+        </button>
+        <button class="person-card person-card--amber reveal" type="button" aria-expanded="false">
+          <span class="card-number">03 / THE EVERYDAY MAGIC</span><span class="card-icon">☼</span>
+          <span class="card-title">The ones who made<br>ordinary days glow</span>
+          <span class="card-hint">a little thank-you <i>↗</i></span>
+          <span class="card-reveal">You turned a regular Tuesday into a story worth keeping. I hope you know how much that matters.</span>
+        </button>
+        <button class="person-card person-card--blue reveal" type="button" aria-expanded="false">
+          <span class="card-number">04 / THE GENTLE PUSH</span><span class="card-icon">⌁</span>
+          <span class="card-title">The ones who helped<br>me find my way</span>
+          <span class="card-hint">a little thank-you <i>↗</i></span>
+          <span class="card-reveal">Thank you for challenging me with care, reminding me what I could do, and helping me grow into myself.</span>
+        </button>
+        <button class="person-card person-card--plum reveal" type="button" aria-expanded="false">
+          <span class="card-number">05 / THE BELIEVERS</span><span class="card-icon">♡</span>
+          <span class="card-title">The ones who<br>believed in me</span>
+          <span class="card-hint">a little thank-you <i>↗</i></span>
+          <span class="card-reveal">On the days my own belief ran low, yours meant more than the right words could ever say.</span>
+        </button>
+        <button class="person-card person-card--silver reveal" type="button" aria-expanded="false">
+          <span class="card-number">06 / SIMPLY YOU</span><span class="card-icon">✦</span>
+          <span class="card-title">Anyone whose<br>presence made a difference</span>
+          <span class="card-hint">a little thank-you <i>↗</i></span>
+          <span class="card-reveal">No grand gesture required. You were here, you were you, and somehow the world felt a little kinder.</span>
+        </button>
+      </div>
+      <p class="people-foot reveal"><span>✧</span> Different paths, one very lucky story. <span>✧</span></p>
+    </section>
+
+    <section class="memory-section scene section-pad" id="memories" aria-labelledby="memory-title">
+      <div class="section-marker reveal"><span>03</span><i></i><span>LEAVES FROM A SHARED STORY</span></div>
+      <div class="memory-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> a little exhibition of us</p>
+        <h2 id="memory-title">Every moment<br>became a <em>memory.</em></h2>
+        <p class="gallery-manifesto"><span id="gallery-photo-phrase">Loading photographs.</span> Countless memories.<br><em>One unforgettable journey.</em></p>
+        <p class="section-intro">A collection of the faces, friendships, laughter, and little in-between moments worth keeping. Every photograph holds a small piece of the journey—and every person in them made it brighter.</p>
+      </div>
+      <div class="memory-gallery reveal" id="memory-gallery" aria-label="Christmas memory photo gallery">
+        <div class="gallery-topline">
+          <span class="gallery-label"><i>✳</i> THE ALBUM</span>
+          <span class="gallery-total" id="gallery-total">LOADING MEMORIES</span>
+        </div>
+        <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filter memories by category"></div>
+        <div class="gallery-shell">
+          <button class="gallery-arrow gallery-arrow--previous" id="gallery-previous" type="button" aria-label="Previous photograph">←</button>
+          <div class="gallery-stage" id="gallery-stage" tabindex="0" role="group" aria-label="Photograph carousel. Use left and right arrow keys to browse.">
+            <div class="gallery-slides" id="gallery-slides"></div>
+            <div class="gallery-empty" id="gallery-empty" role="status" hidden></div>
+            <span class="gallery-spark gallery-spark--one" aria-hidden="true">✦</span>
+            <span class="gallery-spark gallery-spark--two" aria-hidden="true">✧</span>
+            <span class="gallery-spark gallery-spark--three" aria-hidden="true">·</span>
+          </div>
+          <button class="gallery-arrow gallery-arrow--next" id="gallery-next" type="button" aria-label="Next photograph">→</button>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-caption-wrap">
+            <span class="gallery-chapter">KEPT CLOSE, ALWAYS</span>
+            <p class="gallery-caption" id="gallery-caption" aria-live="polite">A little collection of the moments that made us.</p>
+          </div>
+          <div class="gallery-count" aria-label="Current photograph">
+            <span id="gallery-current">000</span><i>/</i><span id="gallery-count">000</span>
+          </div>
+        </div>
+        <div class="gallery-jump">
+          <span class="jump-label">FIND A MOMENT</span>
+          <input id="gallery-range" type="range" min="0" max="0" value="0" step="1" aria-label="Jump to a photograph" disabled>
+          <span class="jump-end" id="gallery-range-end">000</span>
+        </div>
+        <div class="gallery-controls">
+          <button class="gallery-control" id="gallery-play" type="button" aria-label="Start slideshow" aria-pressed="false" disabled><span class="control-play-icon" aria-hidden="true">▶</span><span>SLIDESHOW</span></button>
+          <span class="gallery-control-divider" aria-hidden="true"></span>
+          <button class="gallery-control" id="gallery-shuffle" type="button" aria-label="Turn shuffle mode on" aria-pressed="false" disabled><span aria-hidden="true">⤨</span><span>SHUFFLE</span></button>
+          <button class="gallery-control gallery-control--random" id="gallery-random" type="button" disabled><span aria-hidden="true">✧</span><span>TAKE ME SOMEWHERE</span></button>
+          <span class="gallery-status" id="gallery-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="thumbnail-heading"><span>NEARBY MOMENTS</span><span>SCROLL TO WANDER <i>→</i></span></div>
+        <nav class="thumbnail-strip" id="gallery-thumbnails" aria-label="Photograph thumbnails"></nav>
+        <p class="gallery-message">These are more than just photographs. They’re little pieces of time that we get to keep forever.</p>
+        <p class="gallery-thanks">To everyone in these pictures, and everyone who couldn’t be captured in one — thank you for being part of the journey.</p>
+      </div>
+    </section>
+
+    <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Full-screen photograph viewer">
+      <div class="lightbox-content">
+        <div class="lightbox-topbar">
+          <span class="lightbox-wordmark"><i>✳</i> A CHRISTMAS TO REMEMBER</span>
+          <span class="lightbox-count" id="lightbox-count">000 / 000</span>
+          <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photograph viewer">×</button>
+        </div>
+        <button class="lightbox-arrow lightbox-arrow--previous" id="lightbox-previous" type="button" aria-label="Previous photograph">←</button>
+        <figure class="lightbox-figure" id="lightbox-figure">
+          <img id="lightbox-image" alt="" decoding="async">
+          <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+        <button class="lightbox-arrow lightbox-arrow--next" id="lightbox-next" type="button" aria-label="Next photograph">→</button>
+        <p class="lightbox-hint">USE ← → TO WANDER <span>·</span> ESC TO RETURN</p>
+      </div>
+    </dialog>
+
+    <section class="wish-section scene section-pad" id="wish-room" aria-labelledby="wish-title">
+      <div class="wish-wash" aria-hidden="true"></div>
+      <div class="section-marker reveal"><span>04</span><i></i><span>A SMALL ROOM FULL OF WARMTH</span></div>
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> come in from the cold</p>
+        <h2 id="wish-title">A little wonder,<br>just for <em>you.</em></h2>
+        <p class="section-intro">There are a few more things tucked under the tree. Go on—pick your favorite.</p>
+      </div>
+      <div class="wish-playground">
+        <div class="wish-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="mini-tree-wrap">
+          <p class="interactive-label">THE WISHING TREE <span>tap an ornament</span></p>
+          <div class="mini-tree" aria-label="A little tree holding Christmas wishes">
+            <div class="mini-star" aria-hidden="true">✦</div><div class="mini-tier tier-a"></div><div class="mini-tier tier-b"></div><div class="mini-tier tier-c"></div>
+            <div class="mini-trunk"></div>
+            <button class="ornament ornament-a" type="button" aria-label="Reveal a wish from the tree">✦</button>
+            <button class="ornament ornament-b" type="button" aria-label="Reveal a wish from the tree">✦</button>
+            <button class="ornament ornament-c" type="button" aria-label="Reveal a wish from the tree">✦</button>
+            <button class="ornament ornament-d" type="button" aria-label="Reveal a wish from the tree">✦</button>
+            <button class="ornament ornament-e" type="button" aria-label="Reveal a wish from the tree">✦</button>
+            <button class="ornament ornament-f" type="button" aria-label="Reveal a wish from the tree">✦</button>
+          </div>
+          <div class="tree-wish" id="tree-wish" aria-live="polite">Every light on this tree is wishing something lovely for you.</div>
+        </div>
+        <div class="wish-controls">
+          <div class="wish-generator">
+            <span class="control-icon">✧</span><span class="control-kicker">A WISH, PICKED FOR YOU</span>
+            <p id="generated-wish" aria-live="polite">Your next little bit of magic is one button away.</p>
+            <button class="text-button" id="wish-button" type="button">Find my wish <span>↗</span></button>
+          </div>
+          <div class="gift-area">
+            <span class="control-kicker">THERE’S ONE MORE THING</span>
+            <div class="gift-row">
+              <button class="gift gift--red" type="button" aria-label="Open the cranberry-red present" aria-expanded="false"><span class="gift-lid"></span><span class="gift-bow">✳</span><span class="gift-box"><i></i></span><span class="gift-message">You make a difference. Truly.</span></button>
+              <button class="gift gift--gold" type="button" aria-label="Open the gold present" aria-expanded="false"><span class="gift-lid"></span><span class="gift-bow">✳</span><span class="gift-box"><i></i></span><span class="gift-message">I’m glad the world brought us together.</span></button>
+              <button class="gift gift--green" type="button" aria-label="Open the evergreen present" aria-expanded="false"><span class="gift-lid"></span><span class="gift-bow">✳</span><span class="gift-box"><i></i></span><span class="gift-message">May kindness find its way back to you.</span></button>
+            </div>
+            <p class="gift-hint">Pick any present to unwrap a thought.</p>
+          </div>
+        </div>
+      </div>
+      <div class="envelope-wrap reveal">
+        <span class="envelope-caption">P.S. There’s a letter I almost forgot…</span>
+        <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-label="Open the secret thank-you letter">
+          <span class="letter-inside"><span>Dear you,</span><br>Thank you for being a bright spot in a world that needs more of them.<br><b>— with love, this Christmas</b></span>
+          <span class="envelope-back"></span><span class="envelope-flap"></span><span class="envelope-seal">✳</span>
+        </button>
+        <span class="envelope-hint">OPEN YOUR LITTLE LETTER</span>
+      </div>
+    </section>
+
+    <section class="dedication-section scene section-pad" id="for-you" aria-labelledby="dedication-title">
+      <div class="dedication-glow" aria-hidden="true"></div>
+      <div class="section-marker reveal"><span>05</span><i></i><span>BEFORE WE SAY GOODNIGHT</span></div>
+      <div class="dedication-content reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> a thought to keep</p>
+        <h2 id="dedication-title">If you were part<br>of my journey,<br><em>this is for you.</em></h2>
+        <div class="dedication-rule"><span>✳</span></div>
+        <p class="dedication-copy">Not every connection looks the same. Some people walk beside us for years; others meet us for a month, a week, or a single passing moment. But long or brief, familiar or unexpected, a genuine kindness can stay with us long after the moment has passed.</p>
+        <p class="dedication-copy">So if you’ve been here through many chapters, shared one little laugh, offered a hand, or simply made the world feel friendlier just by being in it: I notice. I remember. I’m grateful.</p>
+        <p class="dedication-close">You mattered to my story.<br><em>I hope this Christmas lets you feel how much you matter, too.</em></p>
+      </div>
+    </section>
+
+    <section class="finale scene" id="finale" aria-labelledby="finale-title">
+      <div class="finale-sky" aria-hidden="true"><span class="finale-moon"></span><span class="finale-spark spark-1">✦</span><span class="finale-spark spark-2">✧</span><span class="finale-spark spark-3">·</span><span class="finale-spark spark-4">✦</span><span class="finale-spark spark-5">·</span></div>
+      <div class="finale-content reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> until we meet again <span class="eyebrow-line"></span></p>
+        <div class="finale-tree" aria-hidden="true"><span class="finale-tree-star">✦</span><i class="finale-tier finale-tier-1"></i><i class="finale-tier finale-tier-2"></i><i class="finale-tier finale-tier-3"></i><i class="finale-trunk"></i><b class="finale-bauble bauble-1"></b><b class="finale-bauble bauble-2"></b><b class="finale-bauble bauble-3"></b><b class="finale-bauble bauble-4"></b><b class="finale-bauble bauble-5"></b><b class="finale-bauble bauble-6"></b></div>
+        <h2 id="finale-title">Some people become<br>memories. Some become<br><em>chapters.</em> And some become<br>part of the story forever.</h2>
+        <p class="finale-thanks">Thank you for being part of mine.</p>
+        <p class="finale-greeting">MERRY CHRISTMAS <span>&</span><br>A HAPPY NEW YEAR!</p>
+        <button class="button button-gold celebrate-button" id="celebrate-button" type="button"><span>Send a little Christmas magic</span><span class="button-arrow" aria-hidden="true">✦</span></button>
+        <p class="finale-signoff">MADE WITH A FULL HEART <span>✳</span> FOR EVERYONE WHO CROSSED MY PATH</p>
+      </div>
+      <div class="finale-ground" aria-hidden="true"></div>
+      <a class="back-to-top" href="#welcome">BACK TO THE BEGINNING <span>↑</span></a>
+    </section>
+  </main>
+  <div class="celebration-layer" id="celebration-layer" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <p><span>HOHOHO.</span>🎅 HAVE A JOLLY CHRISTMAS FROM KRISTIAN</p>
+  </footer>
+</body>
+</html>
