@@ -866,6 +866,7 @@
   }
   function stopPendingAutoplay() {
     document.removeEventListener("pointerdown", startMusicAfterInteraction, true);
+    document.removeEventListener("touchend", startMusicAfterInteraction, true);
     document.removeEventListener("keydown", startMusicAfterInteraction, true);
   }
   async function startBackgroundMusic() {
@@ -882,7 +883,7 @@
     }
   }
   function startMusicAfterInteraction(event) {
-    if (soundButton.contains(event.target)) return;
+    if (!musicEnabled || soundButton.contains(event.target)) return;
     startBackgroundMusic();
   }
   backgroundMusic.addEventListener("play", stopPendingAutoplay, { once: true });
