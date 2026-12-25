@@ -866,7 +866,6 @@
   }
   function stopPendingAutoplay() {
     document.removeEventListener("pointerdown", startMusicAfterInteraction, true);
-    document.removeEventListener("touchend", startMusicAfterInteraction, true);
     document.removeEventListener("keydown", startMusicAfterInteraction, true);
   }
   async function startBackgroundMusic() {
@@ -883,7 +882,7 @@
     }
   }
   function startMusicAfterInteraction(event) {
-    if (!musicEnabled || soundButton.contains(event.target)) return;
+    if (soundButton.contains(event.target)) return;
     startBackgroundMusic();
   }
   backgroundMusic.addEventListener("play", stopPendingAutoplay, { once: true });
@@ -895,9 +894,6 @@
     showToast("The background music couldn’t be loaded. Check the audio file and try again.");
   });
   document.addEventListener("pointerdown", startMusicAfterInteraction, true);
-  if (!("PointerEvent" in window)) {
-    document.addEventListener("touchend", startMusicAfterInteraction, { capture: true, passive: true });
-  }
   document.addEventListener("keydown", startMusicAfterInteraction, true);
   soundButton.addEventListener("click", () => {
     musicEnabled = !musicEnabled;
