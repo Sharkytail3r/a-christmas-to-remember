@@ -894,6 +894,9 @@
     showToast("The background music couldn’t be loaded. Check the audio file and try again.");
   });
   document.addEventListener("pointerdown", startMusicAfterInteraction, true);
+  if (!("PointerEvent" in window)) {
+    document.addEventListener("touchend", startMusicAfterInteraction, { capture: true, passive: true });
+  }
   document.addEventListener("keydown", startMusicAfterInteraction, true);
   soundButton.addEventListener("click", () => {
     musicEnabled = !musicEnabled;
